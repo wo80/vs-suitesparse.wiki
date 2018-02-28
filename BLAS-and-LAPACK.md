@@ -1,12 +1,10 @@
-# BLAS and LAPACK
-
 Some of the SuiteSparse solvers (like Cholmod) depend on the [BLAS](https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms) and [LAPACK](https://en.wikipedia.org/wiki/LAPACK). By default, the Visual Studio projects expect 3 static libraries to be present in the <em>libs</em> subfolder: `libf2c.lib`, `blas.lib` and `lapack.lib`. The actual folder depends on the current configuration and is defined as `$(SolutionDir)libs\$(PlatformTarget)`, where platform target is either `x86` or `x64`.
 
 Since this project doesn't provide any binaries, the following section will give a detailed description on where to obtain and how to build the dependencies. We will use CMake, so if you don't have it installed already, go to https://cmake.org/download/ and download the latest version.
 
 ## Building BLAS and LAPACK
 
-A non-optimized version of the BLAS and LAPACK is available at [http://icl.cs.utk.edu/lapack-for-windows/clapack/index.html](http://icl.cs.utk.edu/lapack-for-windows/clapack/index.html#build"). The FORTRAN code is already translated to C, so we can use Visual Studio to compile the sources. Please download the source code archive ([direct link](http://icl.cs.utk.edu/lapack-for-windows/clapack/clapack-3.2.1-CMAKE.tgz)) and extract it to a folder of your choice (in the following, the folder will be named `LAPACK_FOLDER`, replace all occurances with the real folder name).
+A non-optimized version of the BLAS and LAPACK is available at [http://icl.cs.utk.edu/lapack-for-windows/clapack/index.html](http://icl.cs.utk.edu/lapack-for-windows/clapack/index.html#build). The FORTRAN code is already translated to C, so we can use Visual Studio to compile the sources. Please download the source code archive ([direct link](http://icl.cs.utk.edu/lapack-for-windows/clapack/clapack-3.2.1-CMAKE.tgz)) and extract it to a folder of your choice (in the following, the folder will be named `LAPACK_FOLDER`, replace all occurances with the real folder name).
 
 1. Start the CMake GUI and enter `LAPACK_FOLDER` as the source code directory and `LAPACK_FOLDER/build` as the build directory.
 2. Click the &quot;Configure&quot; button and select the Visual Studio version you have installed.
