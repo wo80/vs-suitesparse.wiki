@@ -32,7 +32,7 @@ If you choose to use a custom setup, for each of the shared library projects `li
 
 As an example, the next section will describe how to use OpenBLAS:
 
-You can obtain precompiled (but probably outdated) versions of OpenBLAS on [SourceForge](https://sourceforge.net/projects/openblas/files/). The latest win64 binary is [v0.3.7](https://sourceforge.net/projects/openblas/files/v0.3.7/OpenBLAS-0.3.7-x64.zip/download).
+You can obtain precompiled (but probably outdated) versions of OpenBLAS on [SourceForge](https://sourceforge.net/projects/openblas/files/). The latest win64 binary is [v0.3.7](https://sourceforge.net/projects/openblas/files/v0.3.7/OpenBLAS-0.3.7-x64.zip/download) (last checked August 2020).
 
 <strong>NOTE:</strong> Since OpenBLAS is compiled using [MinGW](https://sourceforge.net/projects/mingw-w64/files/), you will get additional dependencies on the MinGW runtime libraries (e.g. `libgcc_s_seh-1.dll`, `libgfortran-3.dll` and `libquadmath-0.dll`). Download the [x86_64-win32-seh](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/6.4.0/threads-win32/seh/x86_64-6.4.0-release-win32-seh-rt_v5-rev0.7z) package (v6.4.0) and extract the 3 DLLs from the `mingw64/bin` subfolder.
 
