@@ -32,8 +32,10 @@ If you choose to use a custom setup, for each of the shared library projects `li
 
 As an example, the next section will describe how to use OpenBLAS:
 
-You can obtain precompiled (and probably outdated) versions of OpenBLAS on [SourceForge](https://sourceforge.net/projects/openblas/files/). The latest win32 binary available is [v0.2.15](https://sourceforge.net/projects/openblas/files/v0.2.15/OpenBLAS-v0.2.15-Win32.zip/download) and the latest win64 binary is [v0.2.19](https://sourceforge.net/projects/openblas/files/v0.2.19/OpenBLAS-v0.2.19-Win64-int32.zip/download).
+You can obtain precompiled (but probably outdated) versions of OpenBLAS on [SourceForge](https://sourceforge.net/projects/openblas/files/). The latest win64 binary is [v0.3.7](https://sourceforge.net/projects/openblas/files/v0.3.7/OpenBLAS-0.3.7-x64.zip/download).
 
-<strong>NOTE:</strong> Since OpenBLAS is compiled using [MinGW](https://en.wikipedia.org/wiki/MinGW), you will get additional dependencies on the MinGW runtime libraries (e.g. `libgfortran-3.dll` and `libquadmath-0.dll`).
+<strong>NOTE:</strong> Since OpenBLAS is compiled using [MinGW](https://sourceforge.net/projects/mingw-w64/files/), you will get additional dependencies on the MinGW runtime libraries (e.g. `libgcc_s_seh-1.dll`, `libgfortran-3.dll` and `libquadmath-0.dll`). Download the [x86_64-win32-seh](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/6.4.0/threads-win32/seh/x86_64-6.4.0-release-win32-seh-rt_v5-rev0.7z) package (v6.4.0) and extract the 3 DLLs from the `mingw64/bin` subfolder.
+
+Alternatively, use Conda to get [libopenblas](https://anaconda.org/search?q=libopenblas) and any dependencies.
 
 To link a shared library project (like `libcholmod`) against OpenBLAS, extract `libopenblas.dll.a` from the ZIP archives <em>lib</em> folder to the corresponding <em>libs</em> folder (either `x86` or `x64`). Then open the project configuration, go to the linker settings and replace the static libraries `libf2c.lib;blas.lib;lapack.lib` with `libopenblas.dll.a`. Make sure to copy the OpenBLAS DLL from the ZIP archives <em>bin</em> folder to your output folder.
