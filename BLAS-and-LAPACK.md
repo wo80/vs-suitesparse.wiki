@@ -30,12 +30,10 @@ If you choose to use a custom setup, for each of the shared library projects `li
 * Go to **VC++ Directories** property page and make sure, that **Library Directories** contains the path to the static BLAS/LAPACK libraries.
 * Go to **Linker > Input**, add missing library names and remove any libraries that don't exist.
 
+## Using OpenBLAS
+
 As an example, the next section will describe how to use OpenBLAS:
 
-You can obtain precompiled (but probably outdated) versions of OpenBLAS on [SourceForge](https://sourceforge.net/projects/openblas/files/). The latest win64 binary is [v0.3.7](https://sourceforge.net/projects/openblas/files/v0.3.7/OpenBLAS-0.3.7-x64.zip/download) (last checked August 2020).
+You can obtain precompiled versions of OpenBLAS from [github.com/xianyi/OpenBLAS](https://github.com/xianyi/OpenBLAS/releases/). The latest version is [0.3.10](https://github.com/xianyi/OpenBLAS/releases/download/v0.3.10/OpenBLAS-0.3.10-x64.zip) (last checked August 2020).
 
-<strong>NOTE:</strong> Since OpenBLAS is compiled using [MinGW](https://sourceforge.net/projects/mingw-w64/files/), you will get additional dependencies on the MinGW runtime libraries (e.g. `libgcc_s_seh-1.dll`, `libgfortran-3.dll` and `libquadmath-0.dll`). Download the [x86_64-win32-seh](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/6.4.0/threads-win32/seh/x86_64-6.4.0-release-win32-seh-rt_v5-rev0.7z) package (v6.4.0) and extract the 3 DLLs from the `mingw64/bin` subfolder.
-
-Alternatively, use Conda to get [libopenblas](https://anaconda.org/search?q=platform%3Awin-64+libopenblas) and any dependencies.
-
-To link a shared library project (like `libcholmod`) against OpenBLAS, extract `libopenblas.dll.a` from the ZIP archives <em>lib</em> folder to the corresponding <em>libs</em> folder (either `x86` or `x64`). Then open the project configuration, go to the linker settings and replace the static libraries `libf2c.lib;blas.lib;lapack.lib` with `libopenblas.dll.a`. Make sure to copy the OpenBLAS DLL from the ZIP archives <em>bin</em> folder to your output folder.
+To link a shared library project (like `libcholmod`) against the OpenBLAS DLL, extract `libopenblas.lib` from the ZIP archives <em>lib</em> folder to the corresponding <em>libs</em> folder (either `x86` or `x64`). Then open the project configuration, go to the linker settings and replace the static libraries `libf2c.lib;blas.lib;lapack.lib` with `libopenblas.lib`. Make sure to copy `libopenblas.dll` from the ZIP archives <em>bin</em> folder to your output folder.
