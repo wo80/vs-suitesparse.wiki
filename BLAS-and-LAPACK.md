@@ -34,6 +34,6 @@ If you choose to use a custom setup, for each of the shared library projects `li
 
 As an example, the next section will describe how to use OpenBLAS:
 
-You can obtain precompiled versions of OpenBLAS from [github.com/xianyi/OpenBLAS](https://github.com/xianyi/OpenBLAS/releases/). The latest version is [0.3.13](https://github.com/xianyi/OpenBLAS/releases/download/v0.3.13/OpenBLAS-0.3.13-x64.zip) (last checked March 2021).
+You can obtain precompiled versions of OpenBLAS from [github.com/xianyi/OpenBLAS](https://github.com/xianyi/OpenBLAS/releases/). The latest version is [0.3.16](https://github.com/xianyi/OpenBLAS/releases/download/v0.3.16/OpenBLAS-0.3.16-x64.zip) (last checked July 2021).
 
 To link a shared library project (like `libcholmod`) against the OpenBLAS DLL, extract `libopenblas.lib` from the ZIP archives <em>lib</em> folder to the corresponding <em>libs</em> folder (either `x86` or `x64`). Then open the project configuration, go to the linker settings and replace the static libraries `libf2c.lib;blas.lib;lapack.lib` with `libopenblas.lib`. Make sure to copy `libopenblas.dll` from the ZIP archives <em>bin</em> folder to your output folder.
