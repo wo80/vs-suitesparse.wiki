@@ -37,7 +37,7 @@ Copy `libopenblas.lib` to the `libs\$(PlatformTarget)` folder or adjust the *.vc
 
 ## Building BLAS and LAPACK
 
-A non-optimized version of the BLAS and LAPACK is available at [http://icl.cs.utk.edu/lapack-for-windows/clapack/index.html](http://icl.cs.utk.edu/lapack-for-windows/clapack/index.html#build). The FORTRAN code is already translated to C, so we can use Visual Studio to compile the sources. Please download the source code archive ([direct link](http://icl.cs.utk.edu/lapack-for-windows/clapack/clapack-3.2.1-CMAKE.tgz)) and extract it to a folder of your choice (in the following, the folder will be named `LAPACK_FOLDER`, replace all occurances with the real folder name).
+A non-optimized version of the BLAS and LAPACK is available at [http://icl.cs.utk.edu/lapack-for-windows/clapack/index.html](http://icl.cs.utk.edu/lapack-for-windows/clapack/index.html#build). The FORTRAN code is already translated to C, so we can use Visual Studio to compile the sources. Please download the source code archive ([direct link](http://icl.cs.utk.edu/lapack-for-windows/clapack/clapack-3.2.1-CMAKE.tgz)) and extract it to a folder of your choice (in the following, the folder will be named `LAPACK_FOLDER`, replace all occurrences with the real folder name).
 
 We will use CMake, so if you don't have it installed already, go to https://cmake.org/download/ and download the latest version.
 
@@ -51,4 +51,4 @@ We will use CMake, so if you don't have it installed already, go to https://cmak
 8. When the build has finished, right click on the `INSTALL` project and choose "Build".
 9. Close Visual Studio.
 
-Navigate to `LAPACK_FOLDER/install`: you will now have an `include` folder and a `lib` folder containing the static libraries that were just built. Copy the binaries to the `libs\$(PlatformTarget)` folder of this project.
+Navigate to `LAPACK_FOLDER/install`: you will now have an `include` folder and a `lib` folder containing the static libraries that were just built. Copy the binaries to the `libs\$(PlatformTarget)` folder of this project. Make sure that the f2c library is named `f2c.lib` (and not `libf2c.lib`).
