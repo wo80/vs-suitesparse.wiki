@@ -1,4 +1,4 @@
-Some SuiteSparse solvers (CHOLMOD/UMFPACK/SPQR/KLU) depend on [BLAS](https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms) and [LAPACK](https://en.wikipedia.org/wiki/LAPACK). By default, the Visual Studio projects expect 3 static libraries to be present in the _libs_ subfolder: `libf2c.lib`, `blas.lib` and `lapack.lib`. The actual folder depends on the current configuration and is defined as `$(SolutionDir)..\libs\$(PlatformTarget)`, where platform target is either `x64` or `x86`.
+Some SuiteSparse solvers (CHOLMOD/UMFPACK/SPQR/KLU) depend on [BLAS](https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms) and [LAPACK](https://en.wikipedia.org/wiki/LAPACK). By default, the Visual Studio projects expect 3 static libraries to be present in the _libs_ subfolder: `f2c.lib`, `blas.lib` and `lapack.lib`. The actual folder depends on the current configuration and is defined as `$(SolutionDir)..\libs\$(PlatformTarget)`, where platform target is either `x64` or `x86`.
 
 Since this project doesn't provide any binaries, the following section will give a detailed description on where to obtain binaries or how to build the dependencies on Windows.
 
