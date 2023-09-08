@@ -18,7 +18,7 @@ Copy `mkl_rt.lib` to the `libs\$(PlatformTarget)` folder or adjust the *.vcxproj
 
 ## OpenBLAS
 
-You can obtain precompiled versions of OpenBLAS from [github.com/xianyi/OpenBLAS/releases](https://github.com/xianyi/OpenBLAS/releases/). The latest version is [0.3.23](https://github.com/xianyi/OpenBLAS/releases/download/v0.3.23/OpenBLAS-0.3.23-x64.zip) (last checked July 2023).
+You can obtain precompiled versions of OpenBLAS from [github.com/xianyi/OpenBLAS/releases](https://github.com/xianyi/OpenBLAS/releases/). The latest version is [0.3.24](https://github.com/xianyi/OpenBLAS/releases/download/v0.3.24/OpenBLAS-0.3.24-x64.zip) (last checked September 2023).
 
 The shared link library `libopenblas.lib` isn't suited for import with Visual Studio, so we will have to create an import library from the provided `libopenblas.dll`:
 
