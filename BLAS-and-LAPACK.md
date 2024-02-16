@@ -12,7 +12,7 @@ Since this project doesn't provide any binaries, the following section will give
 
 To use Intel MKL in this project, cd into the subdirectory `"src/Visual Studio/shared"` and run the following PowerShell command, which replaces the default dependencies with `mkl_rt.lib`:
 ```powershell
-ls *.vcxproj -rec | %{ $file=$_.PSPath; (Get-Content $file).replace('f2c.lib;blas.lib;lapack.lib;', 'mkl_rt.lib;') | Set-Content $file }
+ls *.vcxproj -rec | %{ $file=$_.PSPath; (Get-Content $file).replace('libf2c.lib;blas.lib;lapack.lib;', 'mkl_rt.lib;') | Set-Content $file }
 ```
 Copy `mkl_rt.lib` to the `libs\$(PlatformTarget)` folder or adjust the *.vcxproj `LibraryPath` (you can use the same PowerShell command as above). Make sure that the `mkl_rt` DLL is available on your system (copy it to a location in your `PATH` or to the program directory).
 
@@ -30,7 +30,7 @@ Optionally, you can extract the exported symbols with `dumpbin /EXPORTS libopenb
 
 To use OpenBLAS in this project, cd into the subdirectory `"src/Visual Studio/shared"` and run the following PowerShell command, which replaces the default dependencies with `libopenblas.lib`:
 ```powershell
-ls *.vcxproj -rec | %{ $file=$_.PSPath; (Get-Content $file).replace('f2c.lib;blas.lib;lapack.lib;', 'libopenblas.lib;') | Set-Content $file }
+ls *.vcxproj -rec | %{ $file=$_.PSPath; (Get-Content $file).replace('libf2c.lib;blas.lib;lapack.lib;', 'libopenblas.lib;') | Set-Content $file }
 ```
 
 Copy `libopenblas.lib` to the `libs\$(PlatformTarget)` folder or adjust the *.vcxproj `LibraryPath` (you can use the same PowerShell command as above). Make sure that the `libopenblas` DLL is available on your system (copy it to a location in your `PATH` or to the program directory).
